@@ -4,6 +4,11 @@ date: 2026-09-29
 lang: zh
 math: true
 description: 产生一篇 paper 的成本在下降，理解和判断一项研究的成本却没有。当顶会 pub 不再是可靠的信号，我们还能用什么评价一个 researcher？
+elsewhere:
+  - label: PaperWeekly 转载
+    url: https://mp.weixin.qq.com/s/dejMHPMFyLexXt1HwC5sNg
+  - label: 小红书
+    url: https://www.xiaohongshu.com/explore/6ae00936000000001a01630c?xsec_token=CB3DQvmqCU33-w6nVbiGlsUDEgnQzI5mubzzYKjhOreFg=&xsec_source=app_share
 ---
 
 鉴于最近的paper数量暴涨（，打算写篇blog讨论一下这件事，主要也是为了整理自己的想法。

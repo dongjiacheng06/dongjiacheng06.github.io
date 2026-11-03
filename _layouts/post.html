@@ -9,6 +9,7 @@ layout: homepage
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
       {%- if page.lang == "zh" %} · 中文{% endif %}
+      {%- for link in page.elsewhere %} · <a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
     </p>
   </div>
 
