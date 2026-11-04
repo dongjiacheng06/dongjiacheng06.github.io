@@ -1,0 +1,30 @@
+---
+layout: blog_base
+---
+<article class="first-entry home-info">
+  <header class="entry-header">
+    <h1>{{ page.heading | default: page.title }}</h1>
+  </header>
+  <div class="entry-content">
+    {{ content }}
+  </div>
+</article>
+
+{%- for post in site.posts %}
+<article class="post-entry">
+  <header class="entry-header">
+    <h2>{{ post.title }}</h2>
+  </header>
+  {%- if post.description %}
+  <div class="entry-content">
+    <p>{{ post.description }}</p>
+  </div>
+  {%- endif %}
+  <footer class="entry-footer">{% include blog_meta.html post=post %}</footer>
+  <a class="entry-link" aria-label="post link to {{ post.title | escape }}" href="{{ post.url | relative_url }}"></a>
+</article>
+{%- endfor %}
+
+{%- if site.posts.size == 0 %}
+<p class="entry-content">Nothing here yet.</p>
+{%- endif %}

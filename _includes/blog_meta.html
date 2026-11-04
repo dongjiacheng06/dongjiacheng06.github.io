@@ -1,0 +1,12 @@
+{%- comment -%}
+  Date · language · reading time for a blog post. Pass `post=` (list pages) or omit it to use `page`.
+  Reading time counts characters, which suits Chinese (about 400 per minute).
+{%- endcomment -%}
+{%- assign p = include.post | default: page -%}
+{%- assign chars = p.content | strip_html | strip_newlines | size -%}
+{%- assign minutes = chars | divided_by: 400 | plus: 1 -%}
+{%- if p.lang == "zh" -%}
+<span title="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y年%-m月%-d日" }}</span><span class="sep">·</span><span>中文</span><span class="sep">·</span><span>约 {{ minutes }} 分钟</span>
+{%- else -%}
+<span title="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</span><span class="sep">·</span><span>{{ minutes }} min read</span>
+{%- endif -%}

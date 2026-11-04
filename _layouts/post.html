@@ -1,21 +1,25 @@
 ---
-layout: homepage
+layout: blog_base
 ---
-<a class="life-back" href="/blog/">&larr; Blog</a>
-
-<article class="post">
-  <div class="post-header">
+<article class="post-single">
+  <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-      {%- if page.lang == "zh" %} · 中文{% endif %}
-      {%- for link in page.elsewhere %} · <a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-    </p>
-  </div>
+    {%- if page.description %}
+    <div class="post-description">{{ page.description }}</div>
+    {%- endif %}
+    <div class="post-meta">
+      {%- include blog_meta.html -%}
+      {%- for link in page.elsewhere %}<span class="sep">·</span><a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+    </div>
+  </header>
 
-  <div class="post-body">
+  <div class="post-content md-content">
     {{ content }}
   </div>
+
+  <footer class="post-footer-links">
+    <a href="/blog/">&larr; {% if page.lang == "zh" %}全部文章{% else %}All posts{% endif %}</a>
+  </footer>
 </article>
 
 {% if page.math %}
@@ -23,5 +27,5 @@ layout: homepage
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"
-  onload="renderMathInElement(document.querySelector('.post-body'), {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+  onload="renderMathInElement(document.querySelector('.post-content'), {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 {% endif %}

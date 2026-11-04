@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Standalone shell for /blog/: a Jekyll port of the PaperMod theme
+  (https://github.com/adityatelange/hugo-PaperMod, MIT; styles in assets/css/blog.css).
+  It shares nothing with the homepage theme on purpose, so the blog reads as its own site.
+{%- endcomment -%}
+{%- assign blog_title = "Jiacheng's Blog" -%}
+<html lang="{{ page.lang | default: 'zh' }}" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.url == "/blog/" %}
+  <title>{{ blog_title }}</title>
+  {%- else %}
+  <title>{{ page.title }} | {{ blog_title }}</title>
+  {%- endif %}
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ site.favicon }}">
+  <link rel="stylesheet" href="/assets/css/blog.css?v={{ site.time | date: '%s' }}">
+  {% feed_meta %}
+  <script>
+    // Follow a saved choice, else the system setting (PaperMod's "auto" mode). Runs before paint.
+    (function () {
+      var pref = null;
+      try { pref = localStorage.getItem("pref-theme"); } catch (e) {}
+      var dark = pref ? pref === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %} id="top">
+  <header class="header">
+    <nav class="header-nav">
+      <div class="logo">
+        <a href="/blog/" accesskey="h" title="{{ blog_title }} (Alt + H)">{{ blog_title }}</a>
+        <div class="logo-switches">
+          <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+            <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </div>
+      <ul id="menu" class="menu">
+        <li><a href="/blog/"{% if page.url == "/blog/" %} class="active"{% endif %}><span>文章</span></a></li>
+        <li><a href="/"><span>主页</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <span>&copy; {{ site.time | date: "%Y" }} <a href="/">Jiacheng Dong</a></span> ·
+    <span><a href="/blog/feed.xml">RSS</a></span> ·
+    <span>Theme adapted from <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a></span>
+  </footer>
+  <a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg>
+  </a>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("pref-theme", html.dataset.theme); } catch (e) {}
+    });
+    // Show the back-to-top button once the reader has scrolled a screen down.
+    (function () {
+      var top = document.getElementById("top-link");
+      function update() { top.classList.toggle("hidden", window.scrollY < 800); }
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>
