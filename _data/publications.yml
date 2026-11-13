@@ -1,4 +1,10 @@
 main:
+  - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
+    authors: "Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen, <strong>Jiacheng Dong</strong>, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao"
+    arxiv: "https://arxiv.org/abs/2611.11169"
+    code: "https://github.com/robbyant-research/Map2SLAM"
+    page: "https://robbyant-research.github.io/Map2SLAM/"
+    notes: "arXiv, 2026"
   - title: "MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction"
     selected: true
     authors: "<strong>Jiacheng Dong</strong>*, Huan Li*, Sicheng Zhou*, Wenhao Hu, Weili Xu, Yan Wang"

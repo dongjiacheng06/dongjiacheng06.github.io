@@ -12,6 +12,10 @@ My research interests lie in vision foundation models and embodied foundation mo
 
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
+    <span class="news-date">Nov 2026</span>
+    <div class="news-body">Our paper <a href="https://arxiv.org/abs/2611.11169"><strong>Map2SLAM</strong></a> is out! See the <a href="https://robbyant-research.github.io/Map2SLAM/">project page</a> for more details.</div>
+  </div>
+  <div class="news-item">
     <span class="news-date">May 2026</span>
     <div class="news-body">Won <strong>Gold</strong> at the Zhejiang Provincial &ldquo;Challenge Cup&rdquo;.</div>
   </div>
