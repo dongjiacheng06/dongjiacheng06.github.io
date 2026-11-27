@@ -21,7 +21,8 @@
 <ol class="all-publications-list">
 {% for link in site.data.publications.main %}
   <li>
-    <div class="publication-title">{% if link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
+    {% assign paper_url = link.arxiv | default: link.paper %}
+    <div class="publication-title">{% if paper_url %}<a href="{{ paper_url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="publication-authors">{{ link.authors }}</div>
     <div class="publication-venue">{{ link.conference | default: link.notes }}</div>
   </li>

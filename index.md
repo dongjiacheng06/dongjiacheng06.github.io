@@ -13,6 +13,10 @@ My research interests lie in vision foundation models and embodied foundation mo
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
     <span class="news-date">Nov 2026</span>
+    <div class="news-body"><strong>LingBot-Map 2.0</strong> is released! See the <a href="https://technology.robbyant.com/lingbot-map-v2">project page</a> for more details.</div>
+  </div>
+  <div class="news-item">
+    <span class="news-date">Nov 2026</span>
     <div class="news-body">Our paper <a href="https://arxiv.org/abs/2611.11169"><strong>Map2SLAM</strong></a> is out! See the <a href="https://robbyant-research.github.io/Map2SLAM/">project page</a> for more details.</div>
   </div>
   <div class="news-item">
@@ -52,8 +56,6 @@ My research interests lie in vision foundation models and embodied foundation mo
 </script>
 
 {% include_relative _includes/publications.md %}
-
-{% include_relative _includes/projects.md %}
 
 {% include_relative _includes/education.html %}
 

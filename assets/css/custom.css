@@ -470,6 +470,13 @@ h2::before {
   display: block;
 }
 
+/* Video teasers have no intrinsic size until metadata loads, so fix the box instead of sizing to content. */
+.section-list .teaser-video {
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
 .section-list .title {
   color: var(--ink);
   font-size: 1.05rem;

@@ -1,4 +1,13 @@
 main:
+  - title: "Reconsolidatable Streaming 3D Reconstruction"
+    selected: true
+    authors: "Yihang Chen*, Lin-Zhuo Chen*, Jian Gao*, <strong>Jiacheng Dong</strong>*, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu"
+    image: ./assets/images/thumbs/lingbot-map2.webp
+    video: ./assets/videos/lingbot-map2-supermarket.mp4
+    paper: "https://github.com/Robbyant/lingbot-map-v2/blob/main/docs/lingbot-map-v2_paper.pdf"
+    code: "https://github.com/Robbyant/lingbot-map-v2"
+    page: "https://technology.robbyant.com/lingbot-map-v2"
+    notes: "LingBot-Map 2.0 Technical Report, 2026"
   - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
     authors: "Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen, <strong>Jiacheng Dong</strong>, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao"
     arxiv: "https://arxiv.org/abs/2611.11169"
@@ -19,8 +28,3 @@ main:
     summary: "Interactive scene modeling with discrete-state recurrent Gaussian fusion for dynamic 3D understanding."
     arxiv: "https://arxiv.org/abs/2512.18386"
     notes: "arXiv, 2025"
-  - title: "TBR: A Training-Free Framework for Rapid Background Removal in Large-Scale Point Clouds"
-    authors: "<strong>Jiacheng Dong</strong>, Yuxiao Zheng, Maolin Tian, Jun Liang, Jixing Cao"
-    image: ./assets/images/thumbs/tbr.png
-    summary: "I led the complete rewrite of the Python implementation, achieving a 20x performance improvement, and led manuscript writing covering methodology, experiments, and analysis."
-    notes: "Under Review"
