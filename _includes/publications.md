@@ -24,7 +24,17 @@
     {% assign paper_url = link.arxiv | default: link.paper %}
     <div class="publication-title">{% if paper_url %}<a href="{{ paper_url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="publication-authors">{{ link.authors }}</div>
-    <div class="publication-venue">{{ link.conference | default: link.notes }}</div>
+    <div class="publication-meta">
+      <span class="publication-venue">{{ link.conference | default: link.notes }}</span>
+      {%- if link.arxiv or link.paper or link.code or link.page -%}
+      <span class="publication-inline-links">
+        {%- if link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
+        {%- if link.paper %}<a href="{{ link.paper }}" target="_blank" rel="noopener">Paper</a>{% endif -%}
+        {%- if link.code %}<a href="{{ link.code }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+        {%- if link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">Project</a>{% endif -%}
+      </span>
+      {%- endif -%}
+    </div>
   </li>
 {% endfor %}
 </ol>
@@ -33,6 +43,52 @@
 <script>
   (function () {
     var buttons = document.querySelectorAll('[data-publication-filter]');
+    var videos = Array.prototype.slice.call(document.querySelectorAll('.teaser-video'));
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var visibleVideos = new WeakSet();
+
+    function syncVideos() {
+      videos.forEach(function (video) {
+        var panel = video.closest('.publication-panel');
+        var hidden = panel && panel.hidden;
+        if (reducedMotion || hidden || !visibleVideos.has(video)) {
+          video.pause();
+        } else {
+          var p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+      });
+    }
+
+    if (videos.length) {
+      if (reducedMotion) {
+        videos.forEach(function (video) {
+          video.removeAttribute('autoplay');
+          video.pause();
+          video.title = 'Click to play or pause';
+          video.addEventListener('click', function () {
+            if (video.paused) {
+              var p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            } else {
+              video.pause();
+            }
+          });
+        });
+      } else if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) visibleVideos.add(entry.target);
+            else visibleVideos.delete(entry.target);
+          });
+          syncVideos();
+        }, { threshold: 0.1 });
+        videos.forEach(function (video) { observer.observe(video); });
+      } else {
+        videos.forEach(function (video) { visibleVideos.add(video); });
+      }
+    }
+
     function activate(button) {
       buttons.forEach(function (item) {
         var active = item === button;
@@ -40,6 +96,7 @@
         item.tabIndex = active ? 0 : -1;
         document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
       });
+      syncVideos();
     }
     buttons.forEach(function (button) {
       button.addEventListener('click', function () {

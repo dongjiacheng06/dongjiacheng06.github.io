@@ -3,7 +3,7 @@
 <h2 id="life">Life <a class="section-more" href="/life.html">All photos &rarr;</a></h2>
 <div class="life-strip">
   {%- for photo in site.data.photos limit: 4 %}
-  <a href="/life.html" title="{{ photo.date | date: '%b %-d, %Y' }} · {{ photo.place }}">
+  <a href="/life.html#photo-{{ forloop.index0 }}" title="{{ photo.date | date: '%b %-d, %Y' }} · {{ photo.place }}">
     <img src="/assets/images/photos/thumbs/{{ photo.file }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
   </a>
   {%- endfor %}

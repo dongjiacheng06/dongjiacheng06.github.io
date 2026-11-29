@@ -36,7 +36,7 @@ My research interests lie in vision foundation models and embodied foundation mo
     <div class="news-body">Awarded the <strong>National Scholarship</strong> for academic excellence.</div>
   </div>
   <div class="news-item">
-    <span class="news-date">Feb 2025</span>
+    <span class="news-date">Jan 2025</span>
     <div class="news-body">Won the <strong>Outstanding Award</strong> and <strong>SIAM Award</strong> in MCM 2025.</div>
   </div>
 </div>
