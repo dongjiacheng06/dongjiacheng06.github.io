@@ -336,7 +336,7 @@ h2::before {
 }
 
 .news-board {
-  max-height: 180px;
+  max-height: 220px;
   overflow-y: auto;
   padding-right: 10px;
   scrollbar-width: thin;
