@@ -13,7 +13,7 @@ My research interests lie in vision foundation models and embodied foundation mo
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
     <span class="news-date">Nov 2026</span>
-    <div class="news-body"><strong>LingBot-Map 2.0</strong> is released! See the <a href="https://technology.robbyant.com/lingbot-map-v2">project page</a> for more details.</div>
+    <div class="news-body"><a href="https://arxiv.org/abs/2611.36099"><strong>LingBot-Map 2.0</strong></a> is released! See the <a href="https://technology.robbyant.com/lingbot-map-v2">project page</a> for more details.</div>
   </div>
   <div class="news-item">
     <span class="news-date">Nov 2026</span>

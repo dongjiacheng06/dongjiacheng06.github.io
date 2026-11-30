@@ -4,7 +4,7 @@ main:
     authors: "Yihang Chen*, Lin-Zhuo Chen*, Jian Gao*, <strong>Jiacheng Dong</strong>*, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu"
     image: ./assets/images/thumbs/lingbot-map2.webp
     video: ./assets/videos/lingbot-map2-supermarket.mp4
-    paper: "https://github.com/Robbyant/lingbot-map-v2/blob/main/docs/lingbot-map-v2_paper.pdf"
+    arxiv: "https://arxiv.org/abs/2611.36099"
     code: "https://github.com/Robbyant/lingbot-map-v2"
     page: "https://technology.robbyant.com/lingbot-map-v2"
     notes: "LingBot-Map 2.0 Technical Report, 2026"
