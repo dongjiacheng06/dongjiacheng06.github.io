@@ -35,10 +35,19 @@
         {% if link.page %}
         <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Project</a>
         {% endif %}
+        {% if link.bibtex %}
+        <button type="button" class="btn btn-sm z-depth-0 bibtex-toggle" aria-expanded="false">BibTeX</button>
+        {% endif %}
         {% if link.notes %}
         <span class="pub-venue-note">{{ link.notes }}</span>
         {% endif %}
       </div>
     </div>
   </div>
+  {% if link.bibtex %}
+  <div class="bibtex-panel" hidden>
+    <button type="button" class="bibtex-copy">Copy</button>
+    <pre><code>{{ link.bibtex | strip | escape }}</code></pre>
+  </div>
+  {% endif %}
 </li>

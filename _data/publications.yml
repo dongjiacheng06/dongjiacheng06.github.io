@@ -10,12 +10,32 @@ main:
     stars: 603
     page: "https://technology.robbyant.com/lingbot-map-v2"
     notes: "LingBot-Map 2.0 Technical Report, 2026"
+    bibtex: |
+      @misc{chen2026reconsolidatablestreaming3dreconstruction,
+        title={Reconsolidatable Streaming 3D Reconstruction},
+        author={Yihang Chen and Lin-Zhuo Chen and Jian Gao and Jiacheng Dong and Yao Yao and Nan Xue and Xing Zhu and Yujun Shen and Yinghao Xu},
+        year={2026},
+        eprint={2611.36099},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2611.36099}
+      }
   - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
     authors: "Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen, <strong>Jiacheng Dong</strong>, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao"
     arxiv: "https://arxiv.org/abs/2611.11169"
     code: "https://github.com/robbyant-research/Map2SLAM"
     page: "https://robbyant-research.github.io/Map2SLAM/"
     notes: "arXiv, 2026"
+    bibtex: |
+      @misc{gao2026map2slamstreamingmapprediction,
+        title={Map2SLAM: From Streaming Map Prediction to Real-Time SLAM},
+        author={Jian Gao and Lin-Zhuo Chen and Yihang Chen and Jiagang Chen and Jiacheng Dong and Xun Cao and Nan Xue and Yinghao Xu and Yao Yao},
+        year={2026},
+        eprint={2611.11169},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2611.11169}
+      }
   - title: "MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction"
     selected: true
     authors: "<strong>Jiacheng Dong</strong>*, Huan Li*, Sicheng Zhou*, Wenhao Hu, Weili Xu, Yan Wang"
@@ -24,9 +44,27 @@ main:
     code: "https://github.com/dongjiacheng06/MeMix"
     page: "https://dongjiacheng06.github.io/MeMix/"
     notes: "arXiv, 2026"
+    bibtex: |
+      @article{dong2026memix,
+        title={MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction},
+        author={Jiacheng Dong and Huan Li and Sicheng Zhou and Wenhao Hu and Weili Xu and Yan Wang},
+        journal={arXiv preprint arXiv:2603.15330},
+        year={2026},
+        url={https://arxiv.org/abs/2603.15330}
+      }
   - title: "RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion"
     authors: "Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, <strong>Jiacheng Dong</strong>, Zhizhong Su, Gaoang Wang"
     image: ./assets/images/thumbs/recurgs.png
     summary: "Interactive scene modeling with discrete-state recurrent Gaussian fusion for dynamic 3D understanding."
     arxiv: "https://arxiv.org/abs/2512.18386"
     notes: "arXiv, 2025"
+    bibtex: |
+      @misc{hu2025recurgsinteractivescenemodeling,
+        title={RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion},
+        author={Wenhao Hu and Haonan Zhou and Zesheng Li and Liu Liu and Jiacheng Dong and Zhizhong Su and Gaoang Wang},
+        year={2025},
+        eprint={2512.18386},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2512.18386}
+      }

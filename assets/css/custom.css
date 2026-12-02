@@ -19,9 +19,19 @@
 
 .publication-filters {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0;
   border-bottom: 1px solid var(--line-strong);
   margin-bottom: 1.5rem;
+}
+
+.pub-equal-note {
+  margin-left: auto;
+  padding-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-style: italic;
 }
 
 .publication-filters button {
@@ -70,7 +80,12 @@
 .publication-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
 .publication-venue { font-size: 0.9rem; font-style: italic; color: var(--muted); }
 .publication-inline-links { display: inline-flex; flex-wrap: wrap; align-items: center; font-size: 0.84rem; font-weight: 600; }
-.publication-inline-links a + a { margin-left: 0.45rem; padding-left: 0.45rem; border-left: 1px solid var(--line-strong); line-height: 1.1; }
+.publication-inline-links > a + a,
+.publication-inline-links > a + button,
+.publication-inline-links > button + a,
+.publication-inline-links > button + button { margin-left: 0.45rem; padding-left: 0.45rem; border-left: 1px solid var(--line-strong); line-height: 1.1; }
+.inline-bibtex-toggle { padding: 0; border: 0; background: transparent; color: var(--blue); font: inherit; cursor: pointer; }
+.inline-bibtex-toggle:hover { color: var(--green); }
 
 .academic-timeline { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 2rem; margin: 1.2rem 0 2rem; }
 .academic-timeline .academic-label { margin: 0; padding-bottom: .8rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -196,12 +211,44 @@ header.profile-sidebar {
 }
 
 .profile-card {
+  position: relative;
   padding: 1.15rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 12px 32px -12px rgba(23, 32, 51, 0.08);
 }
+
+.theme-toggle {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 150ms ease, background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 1;
+  color: var(--blue);
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
 
 .profile-avatar {
   display: block;
@@ -534,25 +581,81 @@ h2::before {
 }
 
 .publications ol.bibliography li .links a.btn,
-.section-list .links a.btn {
+.section-list .links a.btn,
+.section-list .links button.btn {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.16rem 0.55rem !important;
-  border: 1px solid var(--line-strong) !important;
+  padding: 0.16rem 0.58rem !important;
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent) !important;
   border-radius: 6px;
-  color: var(--ink-soft) !important;
-  background: var(--surface-soft);
+  color: var(--blue) !important;
+  background: var(--blue-soft);
+  font-family: inherit;
   font-size: 0.78rem !important;
-  font-weight: 500;
+  font-weight: 550;
   line-height: 1.45;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
 }
 
 .publications ol.bibliography li .links a.btn:hover,
-.section-list .links a.btn:hover {
+.section-list .links a.btn:hover,
+.section-list .links button.btn:hover,
+.section-list .links button.btn[aria-expanded="true"] {
   color: var(--green) !important;
-  border-color: rgba(20, 117, 104, 0.45) !important;
-  background: rgba(20, 117, 104, 0.06);
+  border-color: color-mix(in srgb, var(--green) 42%, transparent) !important;
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+
+.bibtex-panel {
+  position: relative;
+  margin-top: 0.75rem;
+}
+
+.bibtex-panel[hidden] {
+  display: none !important;
+}
+
+.bibtex-panel pre {
+  margin: 0;
+  padding: 0.72rem 3.8rem 0.72rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.bibtex-panel code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.14rem 0.48rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.bibtex-copy:hover {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
 }
 
 .code-stars {
@@ -795,8 +898,121 @@ small {
   }
 }
 
+/* Explicit light override (defeats minimal-light's system dark stylesheet when user picks light). */
+:root[data-theme="light"] body {
+  background: var(--page-bg);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3,
+:root[data-theme="light"] h4,
+:root[data-theme="light"] h5,
+:root[data-theme="light"] h6,
+:root[data-theme="light"] strong,
+:root[data-theme="light"] autocolor {
+  color: var(--ink);
+}
+
+:root[data-theme="light"] a {
+  color: var(--blue);
+}
+
+:root[data-theme="light"] a:hover {
+  color: var(--green);
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #181b22;
+  --surface: #22262f;
+  --surface-soft: #1c2028;
+  --ink: #edf1f5;
+  --ink-soft: #c9d1da;
+  --muted: #909bab;
+  --line: rgba(218, 226, 235, 0.14);
+  --line-strong: rgba(218, 226, 235, 0.22);
+  --blue: #8bbfe3;
+  --blue-soft: rgba(139, 191, 227, 0.12);
+  --green: #71c7b9;
+  --amber: #e5a454;
+  --red: #ff907d;
+  --shadow: 0 20px 46px rgba(0, 0, 0, 0.28);
+  --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--page-bg);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] h5,
+:root[data-theme="dark"] h6,
+:root[data-theme="dark"] strong,
+:root[data-theme="dark"] autocolor {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] a {
+  color: var(--blue);
+}
+
+:root[data-theme="dark"] a:hover {
+  color: var(--green);
+}
+
+:root[data-theme="dark"] #about-me + p a {
+  border-bottom-color: color-mix(in srgb, var(--blue) 40%, transparent);
+}
+
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .section-list .card-item {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .profile-avatar {
+  background: var(--surface-soft);
+}
+
+:root[data-theme="dark"] .social-icons a {
+  background: var(--surface-soft);
+  color: var(--blue) !important;
+}
+
+:root[data-theme="dark"] .social-icons a:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #111820 !important;
+}
+
+:root[data-theme="dark"] .news-item {
+  border-bottom-color: rgba(218, 226, 235, 0.1);
+}
+
+:root[data-theme="dark"] .wechat-modal-backdrop {
+  background: rgba(8, 12, 18, 0.62);
+}
+
+:root[data-theme="dark"] .wechat-modal-panel {
+  background: rgba(34, 38, 47, 0.98);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-theme="dark"] .wechat-modal-title {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .wechat-modal-close {
+  color: var(--muted);
+}
+
+/* No-JS fallback for dark mode. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --page-bg: #181b22;
     --surface: #22262f;
     --surface-soft: #1c2028;
@@ -814,80 +1030,9 @@ small {
     --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.22);
   }
 
-  body {
-    background: var(--page-bg);
-    color: var(--ink-soft);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong,
-  autocolor {
-    color: var(--ink);
-  }
-
-  a {
-    color: var(--blue);
-  }
-
-  a:hover {
-    color: var(--green);
-  }
-
-  #about-me + p a {
-    border-bottom-color: color-mix(in srgb, var(--blue) 40%, transparent);
-  }
-
-  .profile-card,
-  .section-list .card-item {
+  :root:not([data-theme="light"]) .profile-card,
+  :root:not([data-theme="light"]) .section-list .card-item {
     background: var(--surface);
-  }
-
-  .profile-avatar {
-    background: #ffffff;
-  }
-
-  .social-icons a {
-    background: var(--surface-soft);
-    color: var(--blue) !important;
-  }
-
-  .social-icons a:hover {
-    background: var(--green);
-    border-color: var(--green);
-    color: #111820 !important;
-  }
-
-  .publications ol.bibliography li .links a.btn,
-  .section-list .links a.btn {
-    background: var(--surface-soft);
-    color: var(--ink-soft) !important;
-    border-color: var(--line-strong) !important;
-  }
-
-  .news-item {
-    border-bottom-color: rgba(218, 226, 235, 0.1);
-  }
-
-  .wechat-modal-backdrop {
-    background: rgba(8, 12, 18, 0.62);
-  }
-
-  .wechat-modal-panel {
-    background: rgba(34, 38, 47, 0.98);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
-  }
-
-  .wechat-modal-title {
-    color: var(--ink);
-  }
-
-  .wechat-modal-close {
-    color: var(--muted);
   }
 }
 
@@ -1054,17 +1199,15 @@ body.photo-lightbox-open {
 }
 
 /* Dark mode: white-background teasers and logos glared against the dark page. */
-@media (prefers-color-scheme: dark) {
-  .section-list .teaser,
-  .education-logos img,
-  .academic-entry-meta img {
-    filter: brightness(0.86);
-    transition: filter 200ms ease;
-  }
+:root[data-theme="dark"] .section-list .teaser,
+:root[data-theme="dark"] .education-logos img,
+:root[data-theme="dark"] .academic-entry-meta img {
+  filter: brightness(0.86);
+  transition: filter 200ms ease;
+}
 
-  .section-list .card-item:hover .teaser {
-    filter: none;
-  }
+:root[data-theme="dark"] .section-list .card-item:hover .teaser {
+  filter: none;
 }
 
 /* News: fade the bottom edge while more items are hidden below (class set by the script in index.md). */
