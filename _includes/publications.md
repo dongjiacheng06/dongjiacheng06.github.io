@@ -30,7 +30,7 @@
       <span class="publication-inline-links">
         {%- if link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
         {%- if link.paper %}<a href="{{ link.paper }}" target="_blank" rel="noopener">Paper</a>{% endif -%}
-        {%- if link.code %}<a href="{{ link.code }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+        {%- if link.code %}<a href="{{ link.code }}" target="_blank" rel="noopener">Code{% if link.stars %}<span class="code-stars code-stars-inline" data-gh-repo="{{ link.github_repo }}"><svg class="star-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg><span class="star-count">{{ link.stars }}</span></span>{% endif %}</a>{% endif -%}
         {%- if link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">Project</a>{% endif -%}
       </span>
       {%- endif -%}
@@ -114,5 +114,42 @@
         buttons[index].focus();
       });
     });
+
+    // Silently refresh GitHub stars when API is reachable; static count remains as fallback.
+    (function () {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-gh-repo]'));
+      if (!nodes.length || !window.fetch) return;
+      function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
+      var repos = {};
+      nodes.forEach(function (el) {
+        var r = el.getAttribute('data-gh-repo');
+        if (r) (repos[r] = repos[r] || []).push(el);
+      });
+      Object.keys(repos).forEach(function (repo) {
+        var key = 'gh_stars:' + repo;
+        try {
+          var cached = sessionStorage.getItem(key);
+          if (cached) {
+            repos[repo].forEach(function (el) {
+              var c = el.querySelector('.star-count');
+              if (c) c.textContent = cached;
+            });
+            return;
+          }
+        } catch (e) {}
+        fetch('https://api.github.com/repos/' + repo)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || typeof data.stargazers_count !== 'number') return;
+            var val = fmt(data.stargazers_count);
+            try { sessionStorage.setItem(key, val); } catch (e) {}
+            repos[repo].forEach(function (el) {
+              var c = el.querySelector('.star-count');
+              if (c) c.textContent = val;
+            });
+          })
+          .catch(function () {});
+      });
+    })();
   })();
 </script>

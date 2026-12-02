@@ -6,6 +6,8 @@ main:
     video: ./assets/videos/lingbot-map2-supermarket.mp4
     arxiv: "https://arxiv.org/abs/2611.36099"
     code: "https://github.com/Robbyant/lingbot-map-v2"
+    github_repo: "Robbyant/lingbot-map-v2"
+    stars: 603
     page: "https://technology.robbyant.com/lingbot-map-v2"
     notes: "LingBot-Map 2.0 Technical Report, 2026"
   - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
