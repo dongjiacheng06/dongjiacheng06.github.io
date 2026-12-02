@@ -98,19 +98,12 @@
         <h1>{{ site.title }}</h1>
 
         <div class="profile-meta">
-        {% if site.position %}
-        <position>{{ site.position }}</position>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        {% endif %}
         {% if site.email %}
         {%- comment -%} Spam protection: the page source never contains the address or a mailto
-          link. Without JS visitors see "user [at] host [dot] tld"; the script below assembles the
-          real address and link from the data attributes. {%- endcomment -%}
+          link. Visitors see "user [at] host [dot] tld" and can click to copy the real address. {%- endcomment -%}
         {%- assign email_user = site.email | split: "@" | first -%}
         {%- assign email_host_parts = site.email | split: "@" | last | split: "." -%}
-        <a class="profile-email" id="profile-email" data-u="{{ email_user }}" data-h="{{ email_host_parts | join: ' ' }}">{{ email_user }} [at] {{ email_host_parts | join: " [dot] " }}</a>
+        <a class="profile-email" id="profile-email" href="#profile-email" title="Click to copy email" data-u="{{ email_user }}" data-h="{{ email_host_parts | join: ' ' }}">{{ email_user }} [at] {{ email_host_parts | join: " [dot] " }}</a>
         {% endif %}
         </div>
 
@@ -277,9 +270,24 @@
       (function () {
         var a = document.getElementById('profile-email');
         if (!a) return;
+        var orig = a.textContent;
         var addr = a.getAttribute('data-u') + String.fromCharCode(64) + a.getAttribute('data-h').split(' ').join('.');
-        a.textContent = addr;
-        a.setAttribute('href', 'mai' + 'lto:' + addr);
+        var timer = null;
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          function done() {
+            a.textContent = 'Copied!';
+            clearTimeout(timer);
+            timer = setTimeout(function () { a.textContent = orig; }, 1400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(done, function () {
+              window.location.href = 'mai' + 'lto:' + addr;
+            });
+          } else {
+            window.location.href = 'mai' + 'lto:' + addr;
+          }
+        });
       })();
     </script>
   </body>

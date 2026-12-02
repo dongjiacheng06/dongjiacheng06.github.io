@@ -254,7 +254,8 @@ header h1 {
   display: block;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.89rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .profile-meta .profile-email:hover {
