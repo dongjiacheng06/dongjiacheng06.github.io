@@ -42,7 +42,7 @@ main:
     image: ./assets/images/thumbs/memix.webp
     arxiv: "https://arxiv.org/abs/2603.15330"
     code: "https://github.com/dongjiacheng06/MeMix"
-    page: "https://dongjiacheng06.github.io/MeMix/"
+    page: "https://jiachengdong.com/MeMix/"
     notes: "arXiv, 2026"
     bibtex: |
       @article{dong2026memix,

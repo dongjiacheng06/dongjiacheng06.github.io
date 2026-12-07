@@ -6,7 +6,7 @@ Disallow: /.htaccess
 Disallow: /manifest.json
 
 # 站点地图
-Sitemap: https://dongjiacheng06.github.io/sitemap.xml
+Sitemap: https://jiachengdong.com/sitemap.xml
 
 # 爬取延迟（毫秒）
 Crawl-delay: 1

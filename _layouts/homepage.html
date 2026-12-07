@@ -6,7 +6,7 @@
     {%- assign page_description = page.description | default: site.description -%}
     {%- assign page_image = page.og_image | default: site.og_image -%}
     {%- assign page_url = site.canonical -%}
-    {%- if page.url != "/" -%}{%- assign page_url = site.canonical | append: page.url | replace: ".io//", ".io/" -%}{%- endif %}
+    {%- if page.url != "/" -%}{%- assign page_url = page.url | absolute_url -%}{%- endif %}
     <title>{{ page_title }}</title>
     {%- if page.url contains '/blog/' %}
     <meta name="robots" content="noindex">

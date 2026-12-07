@@ -16,9 +16,9 @@ research_interests:
   - robotics
   - embodied AI
   - world models
-canonical: https://dongjiacheng06.github.io/
-url: https://dongjiacheng06.github.io  # absolute URLs in sitemap.xml
-og_image: https://dongjiacheng06.github.io/assets/images/og-profile-20261201.jpg
+canonical: https://jiachengdong.com/
+url: https://jiachengdong.com  # absolute URLs in sitemap.xml
+og_image: https://jiachengdong.com/assets/images/og-profile-20261201.jpg
 
 cv_link: "/assets/pdf/cv.pdf"
 github_link: https://github.com/dongjiacheng06
