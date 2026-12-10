@@ -55,7 +55,7 @@ main:
       }
   - title: "MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction"
     selected: true
-    authors: '<strong>Jiacheng Dong</strong>*, <a href="https://github.com/HuanLi0311" target="_blank" rel="noopener">Huan Li</a>*, <a href="https://thezsc.com/" target="_blank" rel="noopener">Sicheng Zhou</a>*, <a href="https://whhu7.github.io/" target="_blank" rel="noopener">Wenhao Hu</a>, <a href="https://weilixu.com/" target="_blank" rel="noopener">Weili Xu</a>, <a href="https://yanwang202199.github.io/" target="_blank" rel="noopener">Yan Wang</a>'
+    authors: '<strong>Jiacheng Dong</strong>*, <a href="https://github.com/HuanLi0311" target="_blank" rel="noopener">Huan Li</a>*, <a href="https://thezsc.com/about/" target="_blank" rel="noopener">Sicheng Zhou</a>*, <a href="https://whhu7.github.io/" target="_blank" rel="noopener">Wenhao Hu</a>, <a href="https://weilixu.com/" target="_blank" rel="noopener">Weili Xu</a>, <a href="https://yanwang202199.github.io/" target="_blank" rel="noopener">Yan Wang</a>'
     image: ./assets/images/thumbs/memix.webp
     arxiv: "https://arxiv.org/abs/2603.15330"
     code: "https://github.com/dongjiacheng06/MeMix"
