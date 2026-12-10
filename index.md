@@ -12,12 +12,16 @@ My research interests lie in vision foundation models and embodied foundation mo
 
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
-    <span class="news-date">Nov 2026</span>
-    <div class="news-body"><a href="https://arxiv.org/abs/2611.36099"><strong>LingBot-Map 2.0</strong></a> is released! See the <a href="https://technology.robbyant.com/lingbot-map-v2">project page</a> for more details.</div>
+    <span class="news-date">Dec 2026</span>
+    <div class="news-body">Released <a href="https://robbyant-research.github.io/VR4WAM/"><strong>VR4WAM</strong></a>, a controlled study of visual representations for world&ndash;action models, scaled to 24k hours of robot data (<a href="https://arxiv.org/abs/2612.12528">arXiv</a>, <a href="https://github.com/robbyant-research/VR4WAM">code</a>, <a href="https://huggingface.co/Robbyant-Research/VR4WAM">models</a>).</div>
   </div>
   <div class="news-item">
     <span class="news-date">Nov 2026</span>
-    <div class="news-body">Our paper <a href="https://arxiv.org/abs/2611.11169"><strong>Map2SLAM</strong></a> is out! See the <a href="https://robbyant-research.github.io/Map2SLAM/">project page</a> for more details.</div>
+    <div class="news-body"><a href="https://technology.robbyant.com/lingbot-map-v2"><strong>LingBot-Map 2.0</strong></a> is open-sourced for long-horizon streaming 3D reconstruction (<a href="https://arxiv.org/abs/2611.36099">report</a>, <a href="https://github.com/Robbyant/lingbot-map-v2">code</a>).</div>
+  </div>
+  <div class="news-item">
+    <span class="news-date">Nov 2026</span>
+    <div class="news-body">Preprint on turning streaming map predictors into real-time SLAM: <a href="https://robbyant-research.github.io/Map2SLAM/"><strong>Map2SLAM</strong></a> (<a href="https://arxiv.org/abs/2611.11169">arXiv</a>).</div>
   </div>
   <div class="news-item">
     <span class="news-date">Sep 2026</span>
@@ -29,11 +33,11 @@ My research interests lie in vision foundation models and embodied foundation mo
   </div>
   <div class="news-item">
     <span class="news-date">Mar 2026</span>
-    <div class="news-body"><strong>MeMix</strong> is out! See our <a href="./MeMix/">project page</a> for more details.</div>
+    <div class="news-body">Introduced <a href="./MeMix/"><strong>MeMix</strong></a>, training-free selective memory updates for streaming 3D reconstruction (<a href="https://arxiv.org/abs/2603.15330">arXiv</a>, <a href="https://github.com/dongjiacheng06/MeMix">code</a>).</div>
   </div>
   <div class="news-item">
     <span class="news-date">Dec 2025</span>
-    <div class="news-body">Our paper <a href="https://arxiv.org/abs/2512.18386"><strong>RecurGS</strong></a> is out!</div>
+    <div class="news-body">First preprint on arXiv: <a href="https://arxiv.org/abs/2512.18386"><strong>RecurGS</strong></a>, recurrent Gaussian fusion for interactive scene modeling.</div>
   </div>
   <div class="news-item">
     <span class="news-date">Oct 2025</span>
@@ -74,9 +78,57 @@ My research interests lie in vision foundation models and embodied foundation mo
 - &#x1F3B5; <strong>Music.</strong> Currently deep in R&amp;B and Chinese folk.
 - &#x1F4DA; <strong>Reading.</strong> From philosophy and economics to online novels &mdash; all of it.
 
-<div class="visitor-counter">
-  <a href="https://www.easycounter.com/" aria-label="EasyCounter website">
-    <img src="https://www.easycounter.com/counter.php?jiachengdong" alt="Unique visitor counter">
+<div class="bottom-bar">
+  <div class="visitor-counter">
+    <a href="https://www.easycounter.com/" aria-label="EasyCounter website">
+      <img src="https://www.easycounter.com/counter.php?jiachengdong" alt="Unique visitor counter">
+    </a>
+    <small>unique visitors since December 2025</small>
+  </div>
+  {% if site.data.friends and site.data.friends.size > 0 %}
+  <a
+    href="{{ site.data.friends.first.url }}"
+    id="random-friend-btn"
+    class="random-friend-btn"
+    target="_blank"
+    rel="noopener"
+    title="Jump to a random friend's homepage"
+  >
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="11 2 14 2 14 5"></polyline>
+      <line x1="2" y1="14" x2="14" y2="2"></line>
+      <polyline points="14 11 14 14 11 14"></polyline>
+      <line x1="9.5" y1="9.5" x2="14" y2="14"></line>
+      <line x1="2" y1="2" x2="6.5" y2="6.5"></line>
+    </svg>
+    <span>Visit a friend</span>
   </a>
-  <small>unique visitors since December 2025</small>
+  <script>
+    (function () {
+      var btn = document.getElementById('random-friend-btn');
+      var friends = {{ site.data.friends | map: 'url' | jsonify }};
+      if (!btn || !friends || !friends.length) return;
+      var bag = [];
+      var last = null;
+      function nextUrl() {
+        if (!bag.length) {
+          bag = friends.slice();
+          for (var i = bag.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+          }
+          if (bag.length > 1 && bag[bag.length - 1] === last) {
+            var swap = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = swap;
+          }
+        }
+        last = bag.pop();
+        return last;
+      }
+      btn.href = nextUrl();
+      btn.addEventListener('click', function () {
+        setTimeout(function () { btn.href = nextUrl(); }, 0);
+      });
+    })();
+  </script>
+  {% endif %}
 </div>

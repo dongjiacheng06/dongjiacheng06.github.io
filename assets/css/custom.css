@@ -572,6 +572,30 @@ h2::before {
   font-weight: 600;
 }
 
+.section-list .author a,
+.publication-authors a,
+:root[data-theme="dark"] .section-list .author a,
+:root[data-theme="dark"] .publication-authors a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 38%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.section-list .author a:hover,
+.section-list .author a:focus-visible,
+.publication-authors a:hover,
+.publication-authors a:focus-visible,
+:root[data-theme="dark"] .section-list .author a:hover,
+:root[data-theme="dark"] .section-list .author a:focus-visible,
+:root[data-theme="dark"] .publication-authors a:hover,
+:root[data-theme="dark"] .publication-authors a:focus-visible {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
 .section-list .links {
   display: flex;
   flex-wrap: wrap;
@@ -699,14 +723,49 @@ h2::before {
   margin: 0 0 0.45rem;
 }
 
+.bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1.8rem 0 0.25rem;
+}
+
 .visitor-counter {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 1.8rem 0 0.25rem;
+  margin: 0;
   color: var(--muted);
   font-size: 0.8rem;
   opacity: 0.72;
+}
+
+.random-friend-btn,
+:root[data-theme="dark"] .random-friend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.24rem 0.68rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.35;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.random-friend-btn:hover,
+.random-friend-btn:focus-visible,
+:root[data-theme="dark"] .random-friend-btn:hover,
+:root[data-theme="dark"] .random-friend-btn:focus-visible {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 42%, transparent);
+  background: color-mix(in srgb, var(--green) 8%, var(--surface));
+  transform: translateY(-1px);
 }
 
 .visitor-counter a {

@@ -1,7 +1,24 @@
 main:
+  - title: "Exploring Visual Representations for World-Action Models"
+    selected: true
+    authors: '<strong>Jiacheng Dong</strong>, <a href="https://linzhuo.xyz/" target="_blank" rel="noopener">Lin-Zhuo Chen</a>, Fangyi Xu, <a href="https://zhangjiayi24.github.io/" target="_blank" rel="noopener">Jiayi Zhang</a>, <a href="https://github.com/hello7623" target="_blank" rel="noopener">Yongkun Wen</a>, <a href="https://zkcys001.github.io/" target="_blank" rel="noopener">Kecheng Zheng</a>, <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Yinghao Xu</a>'
+    image: ./assets/images/thumbs/vr4wam.webp
+    video: ./assets/videos/vr4wam-teaser.mp4
+    arxiv: "https://arxiv.org/abs/2612.12528"
+    code: "https://github.com/robbyant-research/VR4WAM"
+    page: "https://robbyant-research.github.io/VR4WAM/"
+    notes: "arXiv, 2026"
+    bibtex: |
+      @article{dong2026exploring,
+        title={Exploring Visual Representations for World--Action Models},
+        author={Dong, Jiacheng and Chen, Lin-Zhuo and Xu, Fangyi and Zhang, Jiayi and Wen, Yongkun and Zheng, Kecheng and Xu, Yinghao},
+        journal={arXiv preprint arXiv:2612.12528},
+        year={2026},
+        url={https://arxiv.org/abs/2612.12528}
+      }
   - title: "Reconsolidatable Streaming 3D Reconstruction"
     selected: true
-    authors: "Yihang Chen*, Lin-Zhuo Chen*, Jian Gao*, <strong>Jiacheng Dong</strong>*, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu"
+    authors: '<a href="https://sh17c.top/" target="_blank" rel="noopener">Yihang Chen</a>*, <a href="https://linzhuo.xyz/" target="_blank" rel="noopener">Lin-Zhuo Chen</a>*, <a href="https://ygaojiany.github.io/" target="_blank" rel="noopener">Jian Gao</a>*, <strong>Jiacheng Dong</strong>*, <a href="https://yoyo000.github.io/" target="_blank" rel="noopener">Yao Yao</a>, <a href="https://xuenan.net/" target="_blank" rel="noopener">Nan Xue</a>, <a href="https://scholar.google.com/citations?user=Hnh87z4AAAAJ" target="_blank" rel="noopener">Xing Zhu</a>, <a href="https://shenyujun.github.io/" target="_blank" rel="noopener">Yujun Shen</a>, <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Yinghao Xu</a>'
     image: ./assets/images/thumbs/lingbot-map2.webp
     video: ./assets/videos/lingbot-map2-supermarket.mp4
     arxiv: "https://arxiv.org/abs/2611.36099"
@@ -21,7 +38,7 @@ main:
         url={https://arxiv.org/abs/2611.36099}
       }
   - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
-    authors: "Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen, <strong>Jiacheng Dong</strong>, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao"
+    authors: '<a href="https://ygaojiany.github.io/" target="_blank" rel="noopener">Jian Gao</a>, <a href="https://linzhuo.xyz/" target="_blank" rel="noopener">Lin-Zhuo Chen</a>, <a href="https://sh17c.top/" target="_blank" rel="noopener">Yihang Chen</a>, <a href="https://scholar.google.com/citations?user=ll9g3BkAAAAJ" target="_blank" rel="noopener">Jiagang Chen</a>, <strong>Jiacheng Dong</strong>, <a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html" target="_blank" rel="noopener">Xun Cao</a>, <a href="https://xuenan.net/" target="_blank" rel="noopener">Nan Xue</a>, <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Yinghao Xu</a>, <a href="https://yoyo000.github.io/" target="_blank" rel="noopener">Yao Yao</a>'
     arxiv: "https://arxiv.org/abs/2611.11169"
     code: "https://github.com/robbyant-research/Map2SLAM"
     page: "https://robbyant-research.github.io/Map2SLAM/"
@@ -38,7 +55,7 @@ main:
       }
   - title: "MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction"
     selected: true
-    authors: "<strong>Jiacheng Dong</strong>*, Huan Li*, Sicheng Zhou*, Wenhao Hu, Weili Xu, Yan Wang"
+    authors: '<strong>Jiacheng Dong</strong>*, <a href="https://github.com/HuanLi0311" target="_blank" rel="noopener">Huan Li</a>*, <a href="https://thezsc.com/" target="_blank" rel="noopener">Sicheng Zhou</a>*, <a href="https://whhu7.github.io/" target="_blank" rel="noopener">Wenhao Hu</a>, <a href="https://weilixu.com/" target="_blank" rel="noopener">Weili Xu</a>, <a href="https://yanwang202199.github.io/" target="_blank" rel="noopener">Yan Wang</a>'
     image: ./assets/images/thumbs/memix.webp
     arxiv: "https://arxiv.org/abs/2603.15330"
     code: "https://github.com/dongjiacheng06/MeMix"
@@ -53,7 +70,7 @@ main:
         url={https://arxiv.org/abs/2603.15330}
       }
   - title: "RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion"
-    authors: "Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, <strong>Jiacheng Dong</strong>, Zhizhong Su, Gaoang Wang"
+    authors: '<a href="https://whhu7.github.io/" target="_blank" rel="noopener">Wenhao Hu</a>, Haonan Zhou, Zesheng Li, Liu Liu, <strong>Jiacheng Dong</strong>, Zhizhong Su, <a href="https://cvnext.github.io/" target="_blank" rel="noopener">Gaoang Wang</a>'
     image: ./assets/images/thumbs/recurgs.png
     summary: "Interactive scene modeling with discrete-state recurrent Gaussian fusion for dynamic 3D understanding."
     arxiv: "https://arxiv.org/abs/2512.18386"
