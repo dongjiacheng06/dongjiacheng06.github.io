@@ -76,5 +76,8 @@
       update();
     })();
   </script>
+  {% if site.cloudflare_web_analytics %}
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ site.cloudflare_web_analytics }}"}'></script><!-- End Cloudflare Web Analytics -->
+  {% endif %}
 </body>
 </html>

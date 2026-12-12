@@ -35,6 +35,7 @@ favicon_dark: /images/favicon-dog.png
 enable_footnote: true
 auto_dark_mode: true
 font: "Serif"
+cloudflare_web_analytics: "0467b5e1fcad46e1a93d3f736a22f6f7"
 
 remote_theme: yaoyao-liu/minimal-light
 
