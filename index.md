@@ -13,6 +13,10 @@ My research interests lie in vision foundation models and embodied foundation mo
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
     <span class="news-date">Dec 2026</span>
+    <div class="news-body">Two papers accepted to <strong>ICLR 2027</strong>: <a href="./MeMix/"><strong>MeMix</strong></a> and <a href="https://openreview.net/forum?id=2Yi1km4MeS"><strong>Geometric Latent States for Spatially Aware Robot Manipulation</strong></a>.</div>
+  </div>
+  <div class="news-item">
+    <span class="news-date">Dec 2026</span>
     <div class="news-body">Released <a href="https://robbyant-research.github.io/VR4WAM/"><strong>VR4WAM</strong></a>, a controlled study of visual representations for world&ndash;action models, scaled to 24k hours of robot data (<a href="https://arxiv.org/abs/2612.12528">arXiv</a>, <a href="https://github.com/robbyant-research/VR4WAM">code</a>, <a href="https://huggingface.co/Robbyant-Research/VR4WAM">models</a>).</div>
   </div>
   <div class="news-item">

@@ -5,7 +5,11 @@
 
 \documentclass{resume} % Use the custom resume.cls style 
 \usepackage[dvipsnames]{xcolor}
-\usepackage[left=0.4 in,top=0.3 in,right=0.4 in,bottom=0.3in]{geometry} % Document margins
+\usepackage[left=0.4 in,top=0.25 in,right=0.4 in,bottom=0.25in]{geometry} % Document margins
+\setlength{\parskip}{3.5pt}
+\def\nameskip{\smallskip}
+\def\sectionskip{\smallskip}
+\def\sectionlineskip{\smallskip}
 \usepackage{hyperref}
 \newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
 \newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
@@ -27,6 +31,9 @@
 \hrule
 \begin{list}{}{
 \setlength{\leftmargin}{0em}
+\setlength{\topsep}{2pt}
+\setlength{\partopsep}{0pt}
+\setlength{\parsep}{0pt}
 }
 \item[]
 }{
@@ -60,52 +67,43 @@ B.S. in Electrical Engineering \hfill {Expected 2028}\\
 %----------------------------------------------------------------------------------------
 
 \begin{rSection}{Research Experience}
-\vspace{0.3em}
+\vspace{0.15em}
 \experienceentry{Research Intern}{Apr 2026 -- Present}{RobbyAnt}{World-Action Models and 3D Foundation Models}{Mentor: \href{https://justimyhxu.github.io/}{Yinghao Xu}}
-\vspace{0.6em}
+\vspace{0.35em}
 \experienceentry{Research Intern}{Jan 2026 -- May 2026}{THU AIR, Tsinghua University}{Streaming 3D Reconstruction}{Mentor: \href{https://yanwang202199.github.io/}{Yan Wang}}
-\vspace{0.6em}
+\vspace{0.35em}
 \experienceentry{Research Assistant}{Jul 2025 -- Mar 2026}{CVNext Lab, ZJU-UIUC Institute}{3D Perception}{Mentor: \href{https://cvnext.github.io/}{Gaoang Wang}}
 \end{rSection}
 
 %--------------------------------------------------------------------------------------
-%   PREPRINTS AND SUBMISSIONS
+%   PUBLICATIONS AND PREPRINTS
 %--------------------------------------------------------------------------------------
 \begin{rSection}{Publications and Preprints}
-\setlength{\parskip}{4pt}
-
-\vspace{0.1em}
+\setlength{\parskip}{3pt}
+\raggedright
 
 \textbf{\textit{Exploring Visual Representations for World-Action Models}}\\
 {\small \textbf{Jiacheng Dong}\textcolor{gray}{, Lin-Zhuo Chen, Fangyi Xu, Jiayi Zhang, Yongkun Wen, Kecheng Zheng, Yinghao Xu}}\\
 {\small Preprint, 2026 \quad \href{https://arxiv.org/abs/2612.12528}{arXiv} \,|\, \href{https://github.com/robbyant-research/VR4WAM}{Code} \,|\, \href{https://robbyant-research.github.io/VR4WAM/}{Project}}
 
-\vspace{0.1em}
-
 \textbf{\textit{Reconsolidatable Streaming 3D Reconstruction}}\\
 {\small \textcolor{gray}{Yihang Chen*, Lin-Zhuo Chen*, Jian Gao*,} \textbf{Jiacheng Dong}*\textcolor{gray}{, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu}}\\
 {\small LingBot-Map 2.0 Technical Report, 2026 \quad \href{https://arxiv.org/abs/2611.36099}{arXiv} \,|\, \href{https://github.com/Robbyant/lingbot-map-v2}{Code} \,|\, \href{https://technology.robbyant.com/lingbot-map-v2}{Project}}
-
-\vspace{0.1em}
 
 \textbf{\textit{Map2SLAM: From Streaming Map Prediction to Real-Time SLAM}}\\
 {\small \textcolor{gray}{Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen,} \textbf{Jiacheng Dong}\textcolor{gray}{, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao}}\\
 {\small Preprint, 2026 \quad \href{https://arxiv.org/abs/2611.11169}{arXiv} \,|\, \href{https://github.com/robbyant-research/Map2SLAM}{Code} \,|\, \href{https://robbyant-research.github.io/Map2SLAM/}{Project}}
 
-\vspace{0.1em}
+\textbf{\textit{Geometric Latent States for Spatially Aware Robot Manipulation}}\\
+{\small \textcolor{gray}{TianYinchen, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng,} \textbf{Jiacheng Dong}\textcolor{gray}{, Nan Wang, Qiong Liu, You~Yang, Guofeng~Zhang, Haomin~Liu}}\\
+{\small \textbf{ICLR 2027} \quad \href{https://openreview.net/forum?id=2Yi1km4MeS}{OpenReview}}
 
 \textbf{\textit{MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction}}\\
 {\small \textbf{Jiacheng Dong}*, \textcolor{gray}{Huan Li*, Sicheng Zhou*, Wenhao Hu, Weili Xu, Yan Wang}}\\
-{\small Preprint, 2026 \quad \href{https://arxiv.org/abs/2603.15330}{arXiv} \,|\, \href{https://github.com/dongjiacheng06/MeMix}{Code} \,|\, \href{https://jiachengdong.com/MeMix/}{Project}}
-
-\vspace{0.1em}
+{\small \textbf{ICLR 2027} \quad \href{https://arxiv.org/abs/2603.15330}{arXiv} \,|\, \href{https://github.com/dongjiacheng06/MeMix}{Code} \,|\, \href{https://jiachengdong.com/MeMix/}{Project}}
 
 \textbf{\textit{RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion}}\\
-{\small
-\textcolor{gray}{Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, }
-\textbf{Jiacheng Dong}
-\textcolor{gray}{, Zhizhong Su, Gaoang Wang}
-}\\
+{\small \textcolor{gray}{Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu,} \textbf{Jiacheng Dong}\textcolor{gray}{, Zhizhong Su, Gaoang Wang}}\\
 {\small Preprint, 2025 \quad \href{https://arxiv.org/abs/2512.18386}{arXiv}}
 
 \end{rSection}

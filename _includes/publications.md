@@ -22,15 +22,16 @@
 <ol class="all-publications-list">
 {% for link in site.data.publications.main %}
   <li>
-    {% assign paper_url = link.arxiv | default: link.paper %}
+    {% assign paper_url = link.arxiv | default: link.paper | default: link.openreview %}
     <div class="publication-title">{% if paper_url %}<a href="{{ paper_url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="publication-authors">{{ link.authors }}</div>
     <div class="publication-meta">
       <span class="publication-venue">{{ link.conference | default: link.notes }}</span>
-      {%- if link.arxiv or link.paper or link.code or link.page or link.bibtex -%}
+      {%- if link.arxiv or link.paper or link.openreview or link.code or link.page or link.bibtex -%}
       <span class="publication-inline-links">
         {%- if link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
         {%- if link.paper %}<a href="{{ link.paper }}" target="_blank" rel="noopener">Paper</a>{% endif -%}
+        {%- if link.openreview %}<a href="{{ link.openreview }}" target="_blank" rel="noopener">OpenReview</a>{% endif -%}
         {%- if link.code %}<a href="{{ link.code }}" target="_blank" rel="noopener">Code{% if link.stars %}<span class="code-stars code-stars-inline" data-gh-repo="{{ link.github_repo }}"><svg class="star-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg><span class="star-count">{{ link.stars }}</span></span>{% endif %}</a>{% endif -%}
         {%- if link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">Project</a>{% endif -%}
         {%- if link.bibtex %}<button type="button" class="inline-bibtex-toggle bibtex-toggle" aria-expanded="false">BibTeX</button>{% endif -%}

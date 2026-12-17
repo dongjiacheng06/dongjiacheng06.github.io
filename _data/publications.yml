@@ -24,7 +24,7 @@ main:
     arxiv: "https://arxiv.org/abs/2611.36099"
     code: "https://github.com/Robbyant/lingbot-map-v2"
     github_repo: "Robbyant/lingbot-map-v2"
-    stars: 603
+    stars: 780
     page: "https://technology.robbyant.com/lingbot-map-v2"
     notes: "LingBot-Map 2.0 Technical Report, 2026"
     bibtex: |
@@ -53,6 +53,18 @@ main:
         primaryClass={cs.CV},
         url={https://arxiv.org/abs/2611.11169}
       }
+  - title: "Geometric Latent States for Spatially Aware Robot Manipulation"
+    authors: 'TianYinchen, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng, <strong>Jiacheng Dong</strong>, Nan Wang, Qiong Liu, You Yang, Guofeng Zhang, Haomin Liu'
+    openreview: "https://openreview.net/forum?id=2Yi1km4MeS"
+    notes: "ICLR 2027"
+    bibtex: |
+      @inproceedings{tian2027geometric,
+        title={Geometric Latent States for Spatially Aware Robot Manipulation},
+        author={TianYinchen and Jialin Liu and Chupeng Liu and Zihao Yuan and Kairui Feng and Jiacheng Dong and Nan Wang and Qiong Liu and You Yang and Guofeng Zhang and Haomin Liu},
+        booktitle={International Conference on Learning Representations (ICLR)},
+        year={2027},
+        url={https://openreview.net/forum?id=2Yi1km4MeS}
+      }
   - title: "MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction"
     selected: true
     authors: '<strong>Jiacheng Dong</strong>*, <a href="https://github.com/HuanLi0311" target="_blank" rel="noopener">Huan Li</a>*, <a href="https://thezsc.com/about/" target="_blank" rel="noopener">Sicheng Zhou</a>*, <a href="https://whhu7.github.io/" target="_blank" rel="noopener">Wenhao Hu</a>, <a href="https://weilixu.com/" target="_blank" rel="noopener">Weili Xu</a>, <a href="https://yanwang202199.github.io/" target="_blank" rel="noopener">Yan Wang</a>'
@@ -60,13 +72,13 @@ main:
     arxiv: "https://arxiv.org/abs/2603.15330"
     code: "https://github.com/dongjiacheng06/MeMix"
     page: "https://jiachengdong.com/MeMix/"
-    notes: "arXiv, 2026"
+    notes: "ICLR 2027"
     bibtex: |
-      @article{dong2026memix,
+      @inproceedings{dong2027memix,
         title={MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction},
         author={Jiacheng Dong and Huan Li and Sicheng Zhou and Wenhao Hu and Weili Xu and Yan Wang},
-        journal={arXiv preprint arXiv:2603.15330},
-        year={2026},
+        booktitle={International Conference on Learning Representations (ICLR)},
+        year={2027},
         url={https://arxiv.org/abs/2603.15330}
       }
   - title: "RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion"
