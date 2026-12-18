@@ -13,7 +13,7 @@ My research interests lie in vision foundation models and embodied foundation mo
 <div class="news-board" role="region" aria-label="News" tabindex="0">
   <div class="news-item">
     <span class="news-date">Dec 2026</span>
-    <div class="news-body">Two papers accepted to <strong>ICLR 2027</strong>: <a href="./MeMix/"><strong>MeMix</strong></a> and <a href="https://openreview.net/forum?id=2Yi1km4MeS"><strong>Geometric Latent States for Spatially Aware Robot Manipulation</strong></a>.</div>
+    <div class="news-body">Two papers accepted to <strong>ICLR 2027</strong>: <a href="./MeMix/"><strong>MeMix</strong></a> and <a href="https://openreview.net/forum?id=2Yi1km4MeS"><strong>GeoAct</strong></a>.</div>
   </div>
   <div class="news-item">
     <span class="news-date">Dec 2026</span>
