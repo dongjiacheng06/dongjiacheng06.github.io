@@ -6,16 +6,15 @@ secondary_affiliation: University of Illinois Urbana-Champaign
 secondary_affiliation_link: https://illinois.edu/
 email: dong48@illinois.edu
 
-description: Jiacheng Dong's academic homepage — research on 3D and vision foundation models and their value for robotics, from reconstructing the 3D world to driving embodied action. Includes publications and news.
-keywords: Jiacheng Dong, 3D foundation models, vision foundation models, 3D reconstruction, robotics, embodied AI, world models
+description: Jiacheng Dong's academic homepage — research on vision foundation models and embodied foundation models, connecting physical-world understanding with robot action. Includes publications and news.
+keywords: Jiacheng Dong, vision foundation models, embodied foundation models, world-action models, robotics, embodied AI, 3D vision
 research_interests:
-  - 3D vision
   - vision foundation models
-  - 3D reconstruction
-  - robot foundation models
+  - embodied foundation models
+  - world-action models
   - robotics
   - embodied AI
-  - world models
+  - 3D vision
 canonical: https://jiachengdong.com/
 url: https://jiachengdong.com  # absolute URLs in sitemap.xml
 og_image: https://jiachengdong.com/assets/images/og-profile-20261201.jpg

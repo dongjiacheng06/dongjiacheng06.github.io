@@ -1,134 +1,275 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Medium Length Professional CV
-% Custom version for Jiacheng Dong
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% !TEX program = pdflatex
+% Two-page academic CV, based on the supplied Charter template
+\documentclass[11pt,letterpaper]{article}
 
-\documentclass{resume} % Use the custom resume.cls style 
-\usepackage[dvipsnames]{xcolor}
-\usepackage[left=0.4 in,top=0.25 in,right=0.4 in,bottom=0.25in]{geometry} % Document margins
-\setlength{\parskip}{3.5pt}
-\def\nameskip{\smallskip}
-\def\sectionskip{\smallskip}
-\def\sectionlineskip{\smallskip}
-\usepackage{hyperref}
-\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
-\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
-\newcommand{\experienceentry}[5]{%
-  \noindent\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{0.26\linewidth}@{\hspace{1em}}!{\color{gray!50}\vrule width 0.5pt}@{\hspace{1em}}p{\dimexpr0.74\linewidth-2em-0.5pt\relax}@{}}
-    \textbf{#1}\par #2 & #3\par Working on #4\par {\small\textcolor{gray!80!black}{#5}}
-  \end{tabular}\par
+% ==================== Page Geometry ====================
+\usepackage[
+  letterpaper,
+  left=0.73in,
+  right=0.73in,
+  top=0.63in,
+  bottom=0.76in,
+  footskip=0.36in
+]{geometry}
+
+% ==================== Engine-Adaptive Fonts ====================
+\usepackage{iftex}
+\usepackage{fix-cm}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage{XCharter}
+  \usepackage[scaled=0.90]{helvet}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+  \newcommand{\secfont}[1]{{\fontsize{13.2pt}{15pt}\selectfont\bfseries\textls[45]{\MakeUppercase{#1}}}}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Charter}{
+    \setmainfont{Charter}[Ligatures=TeX]
+  }{
+    \IfFontExistsTF{XCharter}{
+      \setmainfont{XCharter}[Ligatures=TeX]
+    }{
+      \setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
+    }
+  }
+  \IfFontExistsTF{Helvetica Neue}{
+    \setsansfont{Helvetica Neue}[Ligatures=TeX, Scale=MatchLowercase]
+  }{
+    \setsansfont{TeX Gyre Heros}[Ligatures=TeX, Scale=MatchLowercase]
+  }
+  \usepackage[protrusion=true]{microtype}
+  \newcommand{\secfont}[1]{{\addfontfeature{LetterSpace=6.5}\fontsize{13.2pt}{15pt}\selectfont\bfseries\MakeUppercase{#1}}}
+\fi
+
+% ==================== Colors ====================
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{141414}       % Primary body text
+\definecolor{navy}{HTML}{1B365D}      % Classic academic navy (headings & links)
+\definecolor{muted}{HTML}{535E69}     % Secondary metadata (dates, cities, footer)
+\definecolor{rulegray}{HTML}{496689}  % Section rule
+\definecolor{sepgray}{HTML}{94A3B8}   % Inline dot separator
+
+\color{ink}
+
+% ==================== Packages ====================
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage[
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdfborder={0 0 0},
+  pdftitle={Jiacheng Dong - Curriculum Vitae},
+  pdfauthor={Jiacheng Dong}
+]{hyperref}
+
+% ==================== Global Spacing & Footer ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+\hyphenpenalty=4000
+\exhyphenpenalty=4000
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[L]{\fontsize{8.5pt}{10pt}\selectfont\color{muted}Jiacheng Dong}
+\fancyfoot[R]{\fontsize{8.5pt}{10pt}\selectfont\color{muted}\thepage}
+
+% Section titles and horizontal rules
+\newcommand{\cvsectionnote}[2]{%
+  \par\addvspace{13.5pt}
+  {\color{navy}\secfont{#1}}\hfill{\fontsize{9.2pt}{11pt}\selectfont\color{muted}#2}\par
+  \vspace{2.8pt}{\color{rulegray}\hrule height 1.0pt}\vspace{7.5pt}}
+\newcommand{\cvsection}[1]{\cvsectionnote{#1}{}}
+\newcommand{\cvsectionp}[1]{\par\addvspace{18pt}\cvsection{#1}}
+\newcommand{\sep}{\hspace{0.48em}{\color{sepgray}\textperiodcentered}\hspace{0.42em}}
+\newcommand{\when}[1]{{\color{muted}\sz{9.9}{12}#1}}
+% Only appointments carry dates. Project titles link to publications on page two.
+\newcommand{\position}[4]{%
+  {\sz{10.8}{13.8}\makebox[112pt][l]{\textbf{#1}}\makebox[109pt][l]{#2}#3\hfill\when{#4}\par}}
+% One line per project. The project name opens the site and the subject links to page two.
+\newcommand{\topic}[4]{%
+  \par\noindent
+  {\sz{11.2}{14.0}\bfseries #1\enspace{\color{sepgray}\textemdash}\enspace
+  \hyperlink{pub#4}{\color{ink}#2}}%
+  \hfill{\sz{10.0}{12}\color{muted}#3}\par}
+\newlist{points}{itemize}{1}
+\setlist[points]{
+  leftmargin=1.18em, labelsep=0.56em,
+  label={\color{navy}\fontsize{6.3pt}{8pt}\selectfont\raisebox{.3ex}{\textbullet}},
+  topsep=5.2pt, itemsep=5.2pt, parsep=0pt, partopsep=0pt,
+  before={\sz{10.65}{14.0}\raggedright}}
+% Numbered publication list with exact baseline alignment on [1], [2], ...
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{
+  label={\fontsize{9.6pt}{12pt}\selectfont\color{muted}[\arabic*]},
+  align=left,
+  leftmargin=0.28in,
+  labelwidth=0.22in,
+  labelsep=0.06in,
+  itemsep=5.5pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt
 }
 
-\name{Jiacheng Dong} % Your name 
-
-\address{ZJU-UIUC Institute, Zhejiang University, Haining, Zhejiang, China} % Address or affiliation
-\address{\href{mailto:dong48@illinois.edu}{dong48@illinois.edu} \quad $\cdot$ \quad \href{https://jiachengdong.com}{Homepage} \quad $\cdot$ \quad \href{https://scholar.google.com/citations?user=YGfbISMAAAAJ}{Google Scholar} \quad $\cdot$ \quad \href{https://github.com/dongjiacheng06}{GitHub}}
-\definecolor{TsinghuaPurple}{cmyk}{0.58,0.90,0,0}
-\renewenvironment{rSection}[1]{
-\sectionskip
-\textcolor{TsinghuaPurple}{\MakeUppercase{#1}}
-\sectionlineskip
-\hrule
-\begin{list}{}{
-\setlength{\leftmargin}{0em}
-\setlength{\topsep}{2pt}
-\setlength{\partopsep}{0pt}
-\setlength{\parsep}{0pt}
-}
-\item[]
-}{
-\end{list}
+% Publication entry inside publist: #1=title, #2=authors, #3=venue & year, #4=optional italic note
+\newcommand{\pubentry}[4]{%
+  \item \hypertarget{pub\arabic{publisti}}{}{\raggedright
+    {\fontsize{11.1pt}{13.8pt}\selectfont\textbf{#1}}\par
+    \vspace{2.8pt}%
+    {\fontsize{10.6pt}{13.5pt}\selectfont\color{ink}#2}\par
+    \vspace{2.8pt}%
+    {\fontsize{10.3pt}{13.2pt}\selectfont\textbf{\color{navy}#3}%
+    \if\relax\detokenize{#4}\relax\else
+      \ {\color{sepgray}---}\ {\color{muted}\textit{#4}}%
+    \fi}\par
+  }%
 }
 
-\begin{document}  
+% CV content and links
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+% #1 year, #2 title, #3 authors, #4 status, #5 links, #6 arXiv ID
+\newcommand{\paper}[6]{\pubentry{\href{https://arxiv.org/abs/#6}{#2}}{#3}{#4, #1}{\normalfont #5}}
+% Award and optional rate, organization or competition, date.
+\newcommand{\award}[3]{%
+  \noindent\begin{minipage}[t]{\dimexpr\linewidth-57pt\relax}
+    \sz{10.8}{13.6}\raggedright\textbf{#1}, #2\par
+  \end{minipage}\hfill\when{#3}\par}
+\newcommand{\me}{\textbf{\textcolor{ink}{Jiacheng Dong}}}
+\newcommand{\eq}{\textcolor{navy}{*}}
+\newcommand{\email}{\href{mailto:dong48@illinois.edu}{dong48@illinois.edu}}
+\newcommand{\home}{\href{https://jiachengdong.com}{jiachengdong.com}}
+\newcommand{\scholar}{\href{https://scholar.google.com/citations?user=YGfbISMAAAAJ}{Google Scholar}}
+\newcommand{\gh}{\href{https://github.com/dongjiacheng06}{GitHub}}
+\newcommand{\xhandle}{\href{https://x.com/Jiacheng_Dong}{X}}
+\newcommand{\contact}{\email\sep\home\sep\scholar\sep\gh\sep\xhandle}
+\newcommand{\eqnote}{\textcolor{navy}{*}\,Equal contribution}
+% Links to research artifacts are grouped with their papers.
+\newcommand{\vrrepo}{https://github.com/robbyant-research/VR4WAM}
+\newcommand{\lbrepo}{https://github.com/Robbyant/lingbot-map-v2}
+\newcommand{\maprepo}{https://github.com/robbyant-research/Map2SLAM}
+\newcommand{\mmrepo}{https://github.com/dongjiacheng06/MeMix}
+\newcommand{\ghstar}{\ding{72}}
+\ifPDFTeX\else
+  \IfFontExistsTF{DejaVuSans.ttf}{%
+    \newfontface\ghstarfont{DejaVuSans.ttf}%
+    \renewcommand{\ghstar}{{\ghstarfont\symbol{"2605}}}%
+  }{}
+\fi
+\newcommand{\stars}[1]{\mbox{\textcolor{muted}{\raisebox{0.45pt}{\sz{7.5}{8}\ghstar}\,#1}}}
 
-%----------------------------------------------------------------------------------------
-%	EDUCATION
-%----------------------------------------------------------------------------------------
+% Public GitHub stargazer counts, checked Dec 17, 2026. Last argument of each paperlinks call.
+\newcommand{\paperlinks}[6]{%
+  \href{https://arxiv.org/abs/#1}{arXiv}\sep\href{#2}{Code~\stars{#6}}\sep\href{#3}{Project}\sep\href{#4}{#5}}
+\newcommand{\vr}{\href{https://robbyant-research.github.io/VR4WAM/}{VR4WAM}}
+\newcommand{\mm}{\href{https://jiachengdong.com/MeMix/}{MeMix}}
+\newcommand{\lb}{\href{https://technology.robbyant.com/lingbot-map-v2}{LingBot-Map 2.0}}
+\newcommand{\papers}{%
+\paper{2026}{Exploring Visual Representations for World-Action Models}
+  {\me, Lin-Zhuo Chen, Fangyi Xu, Jiayi Zhang, Yongkun Wen, Kecheng Zheng, Yinghao Xu}
+  {Preprint}{\paperlinks{2612.12528}{\vrrepo}{https://robbyant-research.github.io/VR4WAM/}%
+    {https://huggingface.co/Robbyant-Research/VR4WAM}{Checkpoints}{17}}{2612.12528}
+\paper{2026}{Reconsolidatable Streaming 3D Reconstruction}
+  {Yihang Chen\eq, Lin-Zhuo Chen\eq, Jian Gao\eq, \me\eq, Yao Yao, Nan Xue, Xing Zhu, Yujun~Shen,~Yinghao~Xu}
+  {LingBot-Map 2.0 Technical Report}{\paperlinks{2611.36099}{\lbrepo}{https://technology.robbyant.com/lingbot-map-v2}%
+    {https://huggingface.co/spaces/robbyant/lingbot-v2-space}{Live demo}{781}}{2611.36099}
+\paper{2026}{Map2SLAM: From Streaming Map Prediction to Real-Time SLAM}
+  {Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen, \me, Xun Cao, Nan Xue, Yinghao~Xu,~Yao~Yao}
+  {Preprint}{\paperlinks{2611.11169}{\maprepo}{https://robbyant-research.github.io/Map2SLAM/}%
+    {https://robbyant-research.github.io/Map2SLAM/\#demos}{Videos}{72}}{2611.11169}
+\pubentry
+  {\href{https://openreview.net/forum?id=2Yi1km4MeS}{Geometric Latent States for Spatially Aware Robot Manipulation}}
+  {Yinchen Tian, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng, \me, Nan Wang, Qiong Liu, You~Yang, Guofeng Zhang, Haomin Liu}
+  {ICLR 2027}{\normalfont\href{https://openreview.net/forum?id=2Yi1km4MeS}{OpenReview}}
+\pubentry
+  {\href{https://arxiv.org/abs/2603.15330}{MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction}}
+  {\me\eq, Huan Li\eq, Sicheng Zhou\eq, Wenhao Hu, Weili Xu, Yan Wang}
+  {ICLR 2027}{\normalfont\paperlinks{2603.15330}{\mmrepo}{https://jiachengdong.com/MeMix/}%
+    {https://jiachengdong.com/MeMix/\#demos}{3D viewer}{48}}
+\paper{2025}{RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion}
+  {Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, \me, Zhizhong Su, Gaoang Wang}
+  {Preprint}{\href{https://arxiv.org/abs/2512.18386}{arXiv}}{2512.18386}}
+% Coverage in 2025: 88,500 recipients among 21,876,000 bachelor's students.
+% MCM: 7 of 6,437 teams on Problem B earned Outstanding Winner honors.
+% Zhejiang innovation competition: 236 gold awards among over 40,000 entries.
+\newcommand{\evidence}[2]{\href{#1}{\color{ink}#2}}
+\newcommand{\rate}[2]{\nobreakspace\mbox{{\sz{10.2}{12.5}\normalfont\color{muted}(\textbf{\color{ink}#1}#2)}}}
+\newcommand{\honors}{%
+\award{\evidence{https://zjui.intl.zju.edu.cn/node/3191}{National Scholarship}%
+  \rate{\evidence{https://www.xszz.edu.cn/n85/n183/c12869/content.html}{Top 0.5\%}}{ \href{https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html}{\color{muted}nationwide}}}
+  {Ministry of Education, China}{Oct 2025}
+\vspace{10pt}
+\award{Outstanding Winner\rate{\evidence{https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/2025_MCM_Problem_B_Results.pdf}{Top 0.11\%}}{, Problem B} \& SIAM Award}
+  {\evidence{https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/}{Mathematical Contest in Modeling}}{Jan 2025}
+\vspace{10pt}
+\award{Gold Award\rate{\evidence{https://news.zstu.edu.cn/info/1033/52439.htm}{Top 0.6\%}}{, Zhejiang}}
+  {China International College Students' Innovation Competition}{Oct 2026}
+\vspace{10pt}
+\award{First-Class Scholarship\rate{Top 3\%}{} \& Outstanding Student}{Zhejiang University}{Sep 2025}}
 
-\begin{rSection}{Education}
-\vspace{0.3em}
-{\bf Zhejiang University, ZJU-UIUC Institute} \hfill {Sep 2024 -- Present}\\
-B.S. in Electrical Engineering \hfill {Expected Jun 2028}\\
-\textbf{University of Illinois Urbana-Champaign}\\
-B.S. in Electrical Engineering \hfill {Expected 2028}\\
-{\small Dual Degree Program with Zhejiang University}
-\end{rSection} 
+\begin{document}
+{\sz{25.5}{28}\bfseries Jiacheng Dong}\hfill
+{\sz{11.6}{14}\itshape\color{navy}Robot learning and 3D vision}\par
+\vspace{5pt}
+{\sz{10.6}{13}\contact\par}
+\vspace{6pt}{\color{navy}\hrule height 1.0pt}
+\cvsection{Education}
+{\bfseries\sz{11.1}{13.8}Zhejiang University \& University of Illinois Urbana-Champaign}\hfill\when{2024 -- 2028 (expected)}\par
+\vspace{2pt}
+{\sz{10.6}{13}ZJU-UIUC Institute (ZJUI)\sep Dual B.S. degrees in Electrical Engineering\par}
 
-%----------------------------------------------------------------------------------------
-%	RESEARCH INTERESTS
-%----------------------------------------------------------------------------------------
+\par\addvspace{12pt}
+\cvsection{Research Experience}
+\position{RobbyAnt}{Research Intern}{Mentored by \href{https://justimyhxu.github.io/}{Yinghao Xu}}{Apr 2026 -- Present}
+\vspace{6pt}
+\position{Tsinghua AIR}{Research Intern}{Mentored by \href{https://yanwang202199.github.io/}{Yan Wang}}{Jan 2026 -- May 2026}
+\vspace{6pt}
+\position{CVNext Lab, ZJUI}{Research Assistant}{Mentored by \href{https://cvnext.github.io/}{Gaoang Wang}}{Jul 2025 -- Mar 2026}
 
+\par\addvspace{14pt}
+\cvsection{Selected Research Projects}
+\vspace{3pt}
+\topic{\vr}{Visual State Spaces for World--Action Models}{arXiv, 2026}{1}
+\begin{points}
+  \item A controlled study across \textbf{100+ world--action models} trained from scratch under one fixed architecture, comparing reconstruction vs.\ pretrained representation latents and five coupling designs.
+  \item Shows that representation latents generalize better \textbf{out of domain}, and that a second visual space helps as a \textbf{training target} rather than an input (\textbf{Feature Forcing}, keeping a single inference encoder).
+  \item Scales pretraining to \textbf{\textasciitilde{}24,000 hours} across ten dual-arm embodiments, confirming visual-state choice remains decisive in both simulation and real-robot evaluations.
+\end{points}
 
+\vspace{13.5pt}
+\topic{\lb}{Long-Horizon Streaming 3D Mapping}{\textbf{\color{navy}Tech Report, 2026}}{2}
+\begin{points}
+  \item Introduces \textbf{Geometric Context Reconsolidation (GCR)}, partitioning layers into invariant committed and upper revisable blocks that reopen bidirectionally to update past estimates and the KV cache.
+  \item Proposes \textbf{mixed-mode training} across causal, bidirectional, and continuation masks, letting one checkpoint close loops on long streams in a single feed-forward pass without an external SLAM back-end.
+  \item Open-sourced the streaming base model, evaluation suite, and live demo (\textbf{780+ GitHub stars}).
+\end{points}
 
+\vspace{13.5pt}
+\topic{\mm}{Selective Memory for Streaming 3D Reconstruction}{\textbf{\color{navy}ICLR 2027}}{5}
+\begin{points}
+  \item Formulates a training-free \textbf{Memory Mixture} that preserves high-compatibility state slots each frame and routes the rest through the base update with \textit{O}(1) memory and no added parameters.
+  \item Shows via \textbf{matched fixed-budget interventions} that compatibility-guided selection and current-frame reselection drive long-horizon retention beyond gate binarization or a fixed protected subset.
+  \item Generalizes across direct, soft-gated, and Kalman-style update rules on \textbf{1,000-view streams}, improving long-horizon reconstruction and camera pose.
+\end{points}
 
-%----------------------------------------------------------------------------------------
-%	RESEARCH EXPERIENCE
-%----------------------------------------------------------------------------------------
+\newpage
+\cvsectionnote{Publications and Preprints}{\eqnote\sep GitHub stars as of Dec 17, 2026\sep\scholar}
+\begin{publist}[itemsep=12.5pt]
+  \papers
+\end{publist}
 
-\begin{rSection}{Research Experience}
-\vspace{0.15em}
-\experienceentry{Research Intern}{Apr 2026 -- Present}{RobbyAnt}{World-Action Models and 3D Foundation Models}{Mentor: \href{https://justimyhxu.github.io/}{Yinghao Xu}}
-\vspace{0.35em}
-\experienceentry{Research Intern}{Jan 2026 -- May 2026}{THU AIR, Tsinghua University}{Streaming 3D Reconstruction}{Mentor: \href{https://yanwang202199.github.io/}{Yan Wang}}
-\vspace{0.35em}
-\experienceentry{Research Assistant}{Jul 2025 -- Mar 2026}{CVNext Lab, ZJU-UIUC Institute}{3D Perception}{Mentor: \href{https://cvnext.github.io/}{Gaoang Wang}}
-\end{rSection}
+\cvsectionp{Selected Honors and Awards}
+\honors
 
-%--------------------------------------------------------------------------------------
-%   PUBLICATIONS AND PREPRINTS
-%--------------------------------------------------------------------------------------
-\begin{rSection}{Publications and Preprints}
-\setlength{\parskip}{3pt}
-\raggedright
-
-\textbf{\textit{Exploring Visual Representations for World-Action Models}}\\
-{\small \textbf{Jiacheng Dong}\textcolor{gray}{, Lin-Zhuo Chen, Fangyi Xu, Jiayi Zhang, Yongkun Wen, Kecheng Zheng, Yinghao Xu}}\\
-{\small Preprint, 2026 \quad \href{https://arxiv.org/abs/2612.12528}{arXiv} \,|\, \href{https://github.com/robbyant-research/VR4WAM}{Code} \,|\, \href{https://robbyant-research.github.io/VR4WAM/}{Project}}
-
-\textbf{\textit{Reconsolidatable Streaming 3D Reconstruction}}\\
-{\small \textcolor{gray}{Yihang Chen*, Lin-Zhuo Chen*, Jian Gao*,} \textbf{Jiacheng Dong}*\textcolor{gray}{, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu}}\\
-{\small LingBot-Map 2.0 Technical Report, 2026 \quad \href{https://arxiv.org/abs/2611.36099}{arXiv} \,|\, \href{https://github.com/Robbyant/lingbot-map-v2}{Code} \,|\, \href{https://technology.robbyant.com/lingbot-map-v2}{Project}}
-
-\textbf{\textit{Map2SLAM: From Streaming Map Prediction to Real-Time SLAM}}\\
-{\small \textcolor{gray}{Jian Gao, Lin-Zhuo Chen, Yihang Chen, Jiagang Chen,} \textbf{Jiacheng Dong}\textcolor{gray}{, Xun Cao, Nan Xue, Yinghao Xu, Yao Yao}}\\
-{\small Preprint, 2026 \quad \href{https://arxiv.org/abs/2611.11169}{arXiv} \,|\, \href{https://github.com/robbyant-research/Map2SLAM}{Code} \,|\, \href{https://robbyant-research.github.io/Map2SLAM/}{Project}}
-
-\textbf{\textit{Geometric Latent States for Spatially Aware Robot Manipulation}}\\
-{\small \textcolor{gray}{TianYinchen, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng,} \textbf{Jiacheng Dong}\textcolor{gray}{, Nan Wang, Qiong Liu, You~Yang, Guofeng~Zhang, Haomin~Liu}}\\
-{\small \textbf{ICLR 2027} \quad \href{https://openreview.net/forum?id=2Yi1km4MeS}{OpenReview}}
-
-\textbf{\textit{MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction}}\\
-{\small \textbf{Jiacheng Dong}*, \textcolor{gray}{Huan Li*, Sicheng Zhou*, Wenhao Hu, Weili Xu, Yan Wang}}\\
-{\small \textbf{ICLR 2027} \quad \href{https://arxiv.org/abs/2603.15330}{arXiv} \,|\, \href{https://github.com/dongjiacheng06/MeMix}{Code} \,|\, \href{https://jiachengdong.com/MeMix/}{Project}}
-
-\textbf{\textit{RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion}}\\
-{\small \textcolor{gray}{Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu,} \textbf{Jiacheng Dong}\textcolor{gray}{, Zhizhong Su, Gaoang Wang}}\\
-{\small Preprint, 2025 \quad \href{https://arxiv.org/abs/2512.18386}{arXiv}}
-
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-%	HONORS & AWARDS
-%----------------------------------------------------------------------------------------
-
-\begin{rSection}{Selected Honors and Awards} \itemsep -3pt  
-
-\textbf{Gold Award}, Zhejiang Provincial Round, China International College Students' Innovation Competition \hfill Oct 2026\\
-\textbf{Gold Award}, Zhejiang Provincial ``Challenge Cup'' \hfill May 2026\\
-\textbf{National Scholarship}, Ministry of Education, China \hfill Oct 2025\\
-\textbf{First-Class Scholarship} (Top 3\%) \& \textbf{Outstanding Student}, Zhejiang University \hfill Sep 2025\\
-\textbf{Outstanding Winner}, The Mathematical Contest in Modeling (MCM) 2025 \hfill Jan 2025
-
-\end{rSection}
-
-
-
-\begin{rSection}{Selected Projects}
-\textbf{\href{https://github.com/dongjiacheng06/Learning-based-3D-Vision}{Learning-based-3D-Vision}} \hfill {\small \textbf{100+ GitHub stars}}\\
-{\small A curated resource on learning-based 3D and 4D vision.}
-
-\end{rSection}
-
-
+\cvsectionp{Open Source}
+{\sz{10.8}{13.6}\textbf{\href{https://github.com/dongjiacheng06/Learning-based-3D-Vision}{Learning-based-3D-Vision}}\sep A curated resource on learning-based 3D and 4D vision.\hfill\stars{158}\par}
 \end{document}
+

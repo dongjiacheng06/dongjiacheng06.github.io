@@ -368,10 +368,12 @@ header h1 {
 }
 
 .social-icons .social-xiaohongshu {
-  width: 1.02rem;
-  height: 1.02rem;
-  border-radius: 0.22rem;
   display: block;
+  width: 1.26rem;
+  height: 1.26rem;
+  background-color: currentColor;
+  -webkit-mask: url(/assets/images/xiaohongshu-mask.png) center / contain no-repeat;
+  mask: url(/assets/images/xiaohongshu-mask.png) center / contain no-repeat;
 }
 
 section.page-content {
@@ -723,6 +725,13 @@ h2::before {
   margin: 0 0 0.45rem;
 }
 
+#beyond-research + ul .br-emoji {
+  display: inline-block;
+  width: 1.45em;
+  text-align: center;
+  margin-right: 0.25em;
+}
+
 .bottom-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1005,6 +1014,13 @@ small {
   color: var(--ink-soft);
 }
 
+:root[data-theme="dark"] .education-logos img,
+:root[data-theme="dark"] .academic-entry-meta img {
+  background: rgba(232, 238, 246, 0.88);
+  filter: brightness(0.92) contrast(0.98);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
 :root[data-theme="dark"] h1,
 :root[data-theme="dark"] h2,
 :root[data-theme="dark"] h3,
@@ -1281,6 +1297,14 @@ body.photo-lightbox-open {
   font-size: 0.86rem;
   font-style: italic;
   font-weight: 600;
+}
+
+.section-list .pub-venue-note.is-accepted,
+.publication-venue.is-accepted {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 /* "All posts / All photos" link at the right end of a homepage section heading. */

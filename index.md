@@ -4,7 +4,7 @@ layout: homepage
 
 ## About Me
 
-I am an undergraduate student majoring in Electrical Engineering at Zhejiang University's [ZJU-UIUC Institute](https://zjui.intl.zju.edu.cn/en). I am fortunate to be advised by [Prof. Yinghao Xu](https://justimyhxu.github.io/). I currently work as a Research Intern at [RobbyAnt](https://www.robbyant.com/). Previously, I worked as a research assistant at the CVNext Lab in the ZJU-UIUC Institute, mentored by [Gaoang Wang](https://cvnext.github.io/).
+I am an undergraduate student majoring in Electrical Engineering at Zhejiang University's [ZJU-UIUC Institute](https://zjui.intl.zju.edu.cn/en). I am fortunate to be advised by [Yinghao Xu](https://justimyhxu.github.io/). I currently work as a Research Intern at [RobbyAnt](https://www.robbyant.com/). Previously, I worked as a research assistant at the CVNext Lab in the ZJU-UIUC Institute, mentored by [Gaoang Wang](https://cvnext.github.io/).
 
 My research interests lie in vision foundation models and embodied foundation models. I am interested in how visual representations can support understanding of the physical world and guide robots' actions within it. My long-term goal is to build embodied intelligence that connects perception, understanding, and action.
 
@@ -49,7 +49,7 @@ My research interests lie in vision foundation models and embodied foundation mo
   </div>
   <div class="news-item">
     <span class="news-date">Jan 2025</span>
-    <div class="news-body">Won the <strong>Outstanding Award</strong> and <strong>SIAM Award</strong> in MCM 2025.</div>
+    <div class="news-body">Won the <strong>Outstanding Winner</strong> and <strong>SIAM Award</strong> in MCM 2025.</div>
   </div>
 </div>
 
@@ -77,10 +77,10 @@ My research interests lie in vision foundation models and embodied foundation mo
 
 ## Beyond Research
 
-- &#x1F3D3; <strong>Sports.</strong> I love table tennis and I&rsquo;m a chopper &mdash; always happy to play a game. Also into fitness and running.
-- &#x1F4F7; <strong>Photography.</strong> Capturing street life and quiet corners of the city.
-- &#x1F3B5; <strong>Music.</strong> Currently deep in R&amp;B and Chinese folk.
-- &#x1F4DA; <strong>Reading.</strong> From philosophy and economics to online novels &mdash; all of it.
+- <span class="br-emoji" aria-hidden="true">&#x1F3D3;</span><strong>Sports.</strong> I love table tennis and I&rsquo;m a chopper &mdash; always happy to play a game. Also into fitness and running.
+- <span class="br-emoji" aria-hidden="true">&#x1F4F7;</span><strong>Photography.</strong> Capturing street life and quiet corners of the city.
+- <span class="br-emoji" aria-hidden="true">&#x1F3B5;</span><strong>Music.</strong> Currently deep in R&amp;B and Chinese folk.
+- <span class="br-emoji" aria-hidden="true">&#x1F4DA;</span><strong>Reading.</strong> From philosophy and economics to online novels &mdash; all of it.
 
 <div class="bottom-bar">
   <div class="visitor-counter">

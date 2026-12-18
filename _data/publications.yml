@@ -6,6 +6,7 @@ main:
     video: ./assets/videos/vr4wam-teaser.mp4
     arxiv: "https://arxiv.org/abs/2612.12528"
     code: "https://github.com/robbyant-research/VR4WAM"
+    models: "https://huggingface.co/Robbyant-Research/VR4WAM"
     page: "https://robbyant-research.github.io/VR4WAM/"
     notes: "arXiv, 2026"
     bibtex: |
@@ -54,13 +55,14 @@ main:
         url={https://arxiv.org/abs/2611.11169}
       }
   - title: "Geometric Latent States for Spatially Aware Robot Manipulation"
-    authors: 'TianYinchen, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng, <strong>Jiacheng Dong</strong>, Nan Wang, Qiong Liu, You Yang, Guofeng Zhang, Haomin Liu'
+    authors: '<a href="https://tianyinchen56.github.io/" target="_blank" rel="noopener">Yinchen Tian</a>, Jialin Liu, Chupeng Liu, Zihao Yuan, Kairui Feng, <strong>Jiacheng Dong</strong>, Nan Wang, Qiong Liu, You Yang, Guofeng Zhang, Haomin Liu'
     openreview: "https://openreview.net/forum?id=2Yi1km4MeS"
     notes: "ICLR 2027"
+    accepted: true
     bibtex: |
       @inproceedings{tian2027geometric,
         title={Geometric Latent States for Spatially Aware Robot Manipulation},
-        author={TianYinchen and Jialin Liu and Chupeng Liu and Zihao Yuan and Kairui Feng and Jiacheng Dong and Nan Wang and Qiong Liu and You Yang and Guofeng Zhang and Haomin Liu},
+        author={Yinchen Tian and Jialin Liu and Chupeng Liu and Zihao Yuan and Kairui Feng and Jiacheng Dong and Nan Wang and Qiong Liu and You Yang and Guofeng Zhang and Haomin Liu},
         booktitle={International Conference on Learning Representations (ICLR)},
         year={2027},
         url={https://openreview.net/forum?id=2Yi1km4MeS}
@@ -73,6 +75,7 @@ main:
     code: "https://github.com/dongjiacheng06/MeMix"
     page: "https://jiachengdong.com/MeMix/"
     notes: "ICLR 2027"
+    accepted: true
     bibtex: |
       @inproceedings{dong2027memix,
         title={MeMix: Writing Less, Remembering More for Streaming 3D Reconstruction},
