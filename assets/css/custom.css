@@ -65,15 +65,37 @@
 .all-publications-list {
   list-style: none;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .all-publications-list > li {
-  padding: 0 0 1.1rem;
-  margin-bottom: 1.1rem;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  padding: 0.85rem 1rem 0.9rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
 }
 
-.all-publications-list > li:last-child { border-bottom: none; }
+.all-publications-list > li:not(.is-selected) + li:not(.is-selected)::before {
+  content: "";
+  position: absolute;
+  top: -0.24rem;
+  left: 1.05rem;
+  right: 1rem;
+  height: 1px;
+  background: var(--line);
+}
+
+.all-publications-list > li.is-selected {
+  background: var(--pub-selected-bg);
+  border-color: var(--pub-selected-border);
+  box-shadow: inset 3px 0 0 0 var(--pub-selected-accent);
+}
+
+.all-publications-list > li.is-selected .bibtex-panel pre {
+  background: var(--surface);
+}
 .publication-title { color: var(--ink); font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.3rem; }
 .publication-authors { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.25rem; }
 .publication-authors strong { color: var(--ink); font-weight: 600; }
@@ -131,6 +153,9 @@
   --line-strong: rgba(23, 32, 51, 0.18);
   --blue: #174c73;
   --blue-soft: #e8f1f7;
+  --pub-selected-bg: #eaf2f8;
+  --pub-selected-border: rgba(23, 76, 115, 0.16);
+  --pub-selected-accent: rgba(23, 76, 115, 0.72);
   --green: #147568;
   --amber: #b8661d;
   --red: #c34f3f;
@@ -1002,6 +1027,9 @@ small {
   --line-strong: rgba(218, 226, 235, 0.22);
   --blue: #8bbfe3;
   --blue-soft: rgba(139, 191, 227, 0.12);
+  --pub-selected-bg: rgba(139, 191, 227, 0.1);
+  --pub-selected-border: rgba(139, 191, 227, 0.2);
+  --pub-selected-accent: rgba(139, 191, 227, 0.72);
   --green: #71c7b9;
   --amber: #e5a454;
   --red: #ff907d;
@@ -1098,6 +1126,9 @@ small {
     --line-strong: rgba(218, 226, 235, 0.22);
     --blue: #8bbfe3;
     --blue-soft: rgba(139, 191, 227, 0.12);
+    --pub-selected-bg: rgba(139, 191, 227, 0.1);
+    --pub-selected-border: rgba(139, 191, 227, 0.2);
+    --pub-selected-accent: rgba(139, 191, 227, 0.72);
     --green: #71c7b9;
     --amber: #e5a454;
     --red: #ff907d;

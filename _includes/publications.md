@@ -21,7 +21,7 @@
 <div id="all-panel" class="publication-panel" role="tabpanel" aria-labelledby="all-tab" tabindex="0" hidden>
 <ol class="all-publications-list">
 {% for link in site.data.publications.main %}
-  <li>
+  <li{% if link.selected %} class="is-selected"{% endif %}>
     {% assign paper_url = link.arxiv | default: link.paper | default: link.openreview %}
     <div class="publication-title">{% if paper_url %}<a href="{{ paper_url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="publication-authors">{{ link.authors }}</div>
